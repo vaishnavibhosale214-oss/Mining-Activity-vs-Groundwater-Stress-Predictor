@@ -8,7 +8,10 @@ Predicts the **annual groundwater depth decline (metres)** of a block from minin
 https://mining-activity-vs-groundwater-stress-predictor-y5mthiksps85qj.streamlit.app/
 
 (Free Streamlit apps sleep when idle. If you see a sleep screen, click the wake-up button and wait a few seconds.)
-
+## Screenshots
+![Prediction tab](docs/screenshots/prediction.png)
+![Model performance tab](docs/screenshots/performance.png)
+![About data tab](docs/screenshots/about.png)
 ## What the app does
 - Sidebar inputs: district, block, year, season, mining area, rainfall, previous groundwater depth
 - Output: predicted depth decline (m), predicted depth now, and a risk label (Low / Moderate / High / Critical)
