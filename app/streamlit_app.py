@@ -190,7 +190,7 @@ with tab_about:
             ("year", "Year, 2010 to 2023"),
             ("season", "Pre-monsoon or Post-monsoon"),
             ("geology", "Hard rock, Alluvial, Basalt or Sandstone"),
-            ("mining_type", "Coal, Iron ore, Bauxite, Limestone or Mixed"),
+            ("mining_type", "Coal, Iron ore, Limestone or Mixed"),
             ("mining_area_ha", "Active mining area in the block (hectares)"),
             ("mining_area_ha_lag1", "Previous year's mining area"),
             ("rainfall_mm", "Annual rainfall (mm); about 1.5% left blank on purpose"),
@@ -204,9 +204,10 @@ with tab_about:
     st.dataframe(dictionary, hide_index=True, use_container_width=True)
 
     st.subheader("Sample rows")
-    st.dataframe(data.head(10), hide_index=True, use_container_width=True)
+    sample = data.head(10).copy()
+    sample["year"] = sample["year"].astype(str)   # avoids the 2,010 comma format
+    st.dataframe(sample, hide_index=True, use_container_width=True)
     st.caption(
         "Note: mining ranks low as a driver because of how the synthetic formula was set, "
         "not because mining is unimportant in real life."
     )
-    
